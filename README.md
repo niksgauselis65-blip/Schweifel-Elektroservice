@@ -75,7 +75,7 @@ graphify update .
 ## Vor dem Livegang
 
 - [ ] Original-Logo einsetzen (`components/logo.tsx`, aktuell eine Platzhalter-Wortmarke)
-- [ ] Vollständige Datenschutzerklärung vom Betrieb übernehmen (`app/datenschutzerklaerung/page.tsx`)
+- [ ] Datenschutzerklärung vom Betrieb freigeben lassen; bei Hosting-Wechsel Abschnitt „Hosting“ anpassen (`app/datenschutzerklaerung/page.tsx`)
 - [ ] FAQ-Antworten (Prüffristen, Ablauf) vom Betrieb freigeben lassen
 - [ ] Eigene Fotos vom Team bzw. von Prüfungen ergänzen, falls vorhanden
 - [ ] Optional: Formular-Dienst anbinden, falls Anfragen ohne Mailprogramm gesendet werden sollen

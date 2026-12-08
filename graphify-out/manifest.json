@@ -18,21 +18,21 @@
     "semantic_hash": ""
   },
   "app/datenschutzerklaerung/page.tsx": {
-    "mtime": 1796744851.3394027,
-    "seen": 1796745902.1576116,
-    "ast_hash": "0eb40b4399ed91dc1d6b6e7b0ffed371",
+    "mtime": 1796747125.0845096,
+    "seen": 1796747208.6466644,
+    "ast_hash": "11679cb3219da8be996e8680d48f9409",
     "semantic_hash": ""
   },
   "app/globals.css": {
-    "mtime": 1796745736.4704568,
-    "seen": 1796745902.1576138,
-    "ast_hash": "fa97ffc8f61306a89ae14f485fb9ef6e",
+    "mtime": 1796747101.0045083,
+    "seen": 1796747208.6466668,
+    "ast_hash": "5cef53c6526e4f6069b878869f08d3ef",
     "semantic_hash": ""
   },
   "app/impressum/page.tsx": {
-    "mtime": 1796744851.3394027,
-    "seen": 1796745902.1576161,
-    "ast_hash": "dfe2ebbe51798baeb2ae75db45ec279e",
+    "mtime": 1796747101.1594586,
+    "seen": 1796747208.6466682,
+    "ast_hash": "8c7f6d46e89b049598788eb4989d73d3",
     "semantic_hash": ""
   },
   "app/kontakt/page.tsx": {
@@ -231,6 +231,12 @@
     "mtime": 1796745915.082853,
     "seen": 1796745930.3547595,
     "ast_hash": "83002ea5db332b40a385c8bc35c52169",
+    "semantic_hash": ""
+  },
+  "components/legal.tsx": {
+    "mtime": 1796747083.9565072,
+    "seen": 1796747208.6466885,
+    "ast_hash": "a0d18b592943258dade0c5b378b83de9",
     "semantic_hash": ""
   },
   "package-lock.json": {

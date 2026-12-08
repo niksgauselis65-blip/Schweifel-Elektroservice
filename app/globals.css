@@ -92,3 +92,14 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none; opacity: 0; }
 }
+
+/* Fließtext für Rechtstexte */
+.legal-prose { color: var(--color-cable); }
+.legal-prose > * + * { margin-top: 1rem; }
+.legal-prose h3 { font-family: var(--font-sans); font-size: 1.125rem; font-weight: 600; color: var(--color-graphite); margin-top: 1.75rem; }
+.legal-prose strong { color: var(--color-graphite); font-weight: 600; }
+.legal-prose ul { display: grid; gap: .5rem; padding-left: 0; }
+.legal-prose li { position: relative; padding-left: 1.25rem; }
+.legal-prose li::before { content: ""; position: absolute; left: 0; top: .7em; width: .45rem; height: .45rem; border-radius: 999px; background: var(--color-signal); }
+.legal-prose a { color: var(--color-graphite); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-signal); }
+.legal-prose address { font-style: normal; color: var(--color-graphite); }
