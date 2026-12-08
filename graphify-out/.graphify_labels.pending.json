@@ -2,7 +2,7 @@
   "0": "package.json",
   "1": "app/page.tsx",
   "2": "steps",
-  "3": "next",
+  "3": "layout.tsx",
   "4": "cn",
   "5": "compilerOptions",
   "6": "sections.tsx",
@@ -12,6 +12,5 @@
   "10": "pruefplakette.tsx",
   "11": "postcss.config.mjs",
   "12": "CLAUDE.md",
-  "13": "datenschutzerklaerung/page.tsx",
-  "14": "robots.ts"
+  "13": "datenschutzerklaerung/page.tsx"
 }

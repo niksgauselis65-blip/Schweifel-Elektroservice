@@ -1,6 +1,10 @@
 // Zentrale Firmendaten – Quelle: www.schweifel-elektroservice.de (Stand 12/2026).
 // Änderungen an Telefon, Zeiten oder Adresse nur hier vornehmen.
 
+// Demo-Modus: Solange die Seite nur als Vorschlag online ist, wird sie von Suchmaschinen ausgeschlossen
+// (noindex auf allen Seiten). Für den echten Livegang auf false setzen.
+export const isDemo = true;
+
 export const site = {
   name: "Schweifel Elektroservice",
   legalName: "Schweifel Elektroservice GmbH",

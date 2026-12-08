@@ -74,7 +74,8 @@ graphify update .
 
 ## Vor dem Livegang
 
-- [ ] Original-Logo einsetzen (`components/logo.tsx`, aktuell eine Platzhalter-Wortmarke)
+- [x] SES-Logo als SVG eingesetzt (`components/logo.tsx`, Favicon `app/icon.svg`)
+- [ ] Demo-Modus beenden: `isDemo = false` in `lib/site.ts` (entfernt noindex, aktiviert Sitemap und Google-Firmendaten)
 - [ ] Datenschutzerklärung vom Betrieb freigeben lassen; bei Hosting-Wechsel Abschnitt „Hosting“ anpassen (`app/datenschutzerklaerung/page.tsx`)
 - [ ] FAQ-Antworten (Prüffristen, Ablauf) vom Betrieb freigeben lassen
 - [ ] Eigene Fotos vom Team bzw. von Prüfungen ergänzen, falls vorhanden

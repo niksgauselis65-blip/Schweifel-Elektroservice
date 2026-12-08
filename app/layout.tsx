@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/motion";
-import { site } from "@/lib/site";
+import { isDemo, site } from "@/lib/site";
 import "./globals.css";
 
 // Schriften lokal ausgeliefert (DSGVO: keine Verbindung zu Google Fonts).
@@ -34,6 +34,7 @@ export const metadata: Metadata = {
   description:
     "Elektroinstallateur und Betriebsmittelprüfer aus Greven: DGUV V3 Prüfung, E-Check und Prüfung von Brandmeldeanlagen für Betriebe und Haushalte.",
   openGraph: { type: "website", locale: "de_DE", siteName: site.name },
+  ...(isDemo && { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } }),
 };
 
 export const viewport: Viewport = { themeColor: "#c7183f" };
@@ -72,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {!isDemo && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
       </body>
     </html>
   );

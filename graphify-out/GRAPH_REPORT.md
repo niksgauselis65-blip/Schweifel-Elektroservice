@@ -1,17 +1,17 @@
 # Graph Report - schweifel-elektroservice  (2026-12-08)
 
 ## Corpus Check
-- 40 files · ~10,479 words
+- 40 files · ~10,694 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 1 file(s) not represented in the graph (top: (none) 1)
 
 ## Summary
-- 237 nodes · 490 edges · 15 communities (12 shown, 3 thin omitted)
+- 239 nodes · 495 edges · 14 communities (12 shown, 2 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.95)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9c6c201d`
+- Built from commit: `06778181`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,7 +19,7 @@
 - package.json
 - app/page.tsx
 - steps
-- next
+- layout.tsx
 - cn
 - compilerOptions
 - sections.tsx
@@ -29,7 +29,6 @@
 - pruefplakette.tsx
 - CLAUDE.md
 - datenschutzerklaerung/page.tsx
-- robots.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 27 edges
@@ -46,47 +45,47 @@
 ## Surprising Connections (you probably didn't know these)
 - `Verwendete Quellen und Lizenzen` --references--> `cn()`  [INFERRED]
   README.md → lib/utils.ts
-- `Datenschutz()` --calls--> `PageHero()`  [EXTRACTED]
-  app/datenschutzerklaerung/page.tsx → components/page-hero.tsx
-- `LegalDocument()` --calls--> `cn()`  [EXTRACTED]
-  components/legal.tsx → lib/utils.ts
+- `RootLayout()` --calls--> `Header()`  [EXTRACTED]
+  app/layout.tsx → components/header.tsx
+- `Kontakt()` --calls--> `ContactForm()`  [EXTRACTED]
+  app/kontakt/page.tsx → components/contact-form.tsx
 - `Home()` --calls--> `CircuitField()`  [EXTRACTED]
   app/page.tsx → components/circuit-field.tsx
-- `Home()` --calls--> `Faq()`  [EXTRACTED]
-  app/page.tsx → components/faq.tsx
+- `Home()` --calls--> `Pruefplakette()`  [EXTRACTED]
+  app/page.tsx → components/pruefplakette.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (15 total, 3 thin omitted)
+## Communities (14 total, 2 thin omitted)
 
 ### Community 0 - "package.json"
 Cohesion: 0.06
-Nodes (47): dependencies, class-variance-authority@^0.7.1, clsx@^2.1.1, @fontsource/barlow@^5.3.1, @fontsource/barlow-condensed@^5.3.1, @hookform/resolvers@^7.0.12, lenis@^1.3.30, motion@^15.0.2 (+39 more)
+Nodes (48): dependencies, class-variance-authority@^0.7.1, clsx@^2.1.1, @fontsource/barlow@^5.3.1, @fontsource/barlow-condensed@^5.3.1, @hookform/resolvers@^7.0.12, lenis@^1.3.30, motion@^15.0.2 (+40 more)
 
 ### Community 1 - "app/page.tsx"
-Cohesion: 0.12
-Nodes (29): Impressum(), metadata, rows, Kontakt(), metadata, Home(), dynamicParams, Props (+21 more)
+Cohesion: 0.11
+Nodes (32): Impressum(), metadata, rows, Kontakt(), metadata, Home(), dynamicParams, Props (+24 more)
 
 ### Community 2 - "steps"
 Cohesion: 0.07
 Nodes (29): runs-on, steps, environment, needs, runs-on, steps, NEXT_PUBLIC_BASE_PATH, name (+21 more)
 
-### Community 3 - "next"
-Cohesion: 0.14
-Nodes (17): barlow, barlowCondensed, jsonLd, metadata, RootLayout(), viewport, NotFound(), Footer() (+9 more)
+### Community 3 - "layout.tsx"
+Cohesion: 0.16
+Nodes (10): barlow, barlowCondensed, jsonLd, metadata, RootLayout(), viewport, dynamic, Footer() (+2 more)
 
 ### Community 4 - "cn"
-Cohesion: 0.19
-Nodes (13): ContactForm(), FormValues, schema, Faq(), Button(), Input(), Label(), Textarea() (+5 more)
+Cohesion: 0.14
+Nodes (20): NotFound(), ContactForm(), FormValues, schema, EASE, Header(), nav, Logo() (+12 more)
 
 ### Community 5 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 6 - "sections.tsx"
-Cohesion: 0.26
-Nodes (10): CableSteps(), cardTheme, ServiceStack(), StackCard(), StepNode(), map, ServiceIcon(), Service (+2 more)
+Cohesion: 0.27
+Nodes (9): CableSteps(), cardTheme, StackCard(), StepNode(), map, ServiceIcon(), Service, lucide-react@^1.89.0 (+1 more)
 
 ### Community 7 - "redirect.tsx"
 Cohesion: 0.39
@@ -109,22 +108,22 @@ Cohesion: 0.43
 Nodes (5): Datenschutz(), metadata, sections, LegalDocument(), LegalSection
 
 ## Knowledge Gaps
-- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `package.json`, `app/page.tsx`, `cn`, `sections.tsx`, `redirect.tsx`, `datenschutzerklaerung/page.tsx`, `robots.ts`?**
-  _High betweenness centrality (0.140) - this node is a cross-community bridge._
+- **Why does `next` connect `app/page.tsx` to `package.json`, `layout.tsx`, `cn`, `sections.tsx`, `redirect.tsx`, `datenschutzerklaerung/page.tsx`?**
+  _High betweenness centrality (0.142) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.057624113475177305 - nodes in this community are weakly interconnected._
-- **Why does `cn()` connect `cn` to `app/page.tsx`, `next`, `sections.tsx`, `Schweifel Elektroservice – Website`, `datenschutzerklaerung/page.tsx`?**
+  _Cohesion score 0.05612244897959184 - nodes in this community are weakly interconnected._
+- **Why does `cn()` connect `cn` to `app/page.tsx`, `datenschutzerklaerung/page.tsx`, `sections.tsx`, `Schweifel Elektroservice – Website`?**
   _High betweenness centrality (0.094) - this node is a cross-community bridge._
 - **Should `app/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.1207897793263647 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `cn` to `package.json`, `app/page.tsx`, `next`, `sections.tsx`, `redirect.tsx`, `circuit-field.tsx`, `pruefplakette.tsx`, `datenschutzerklaerung/page.tsx`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+  _Cohesion score 0.10917874396135266 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `cn` to `package.json`, `app/page.tsx`, `sections.tsx`, `redirect.tsx`, `circuit-field.tsx`, `pruefplakette.tsx`, `datenschutzerklaerung/page.tsx`?**
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.06896551724137931 - nodes in this community are weakly interconnected._
-- **Should `next` be split into smaller, more focused modules?**
-  _Cohesion score 0.13846153846153847 - nodes in this community are weakly interconnected._
+- **Should `cn` be split into smaller, more focused modules?**
+  _Cohesion score 0.14112903225806453 - nodes in this community are weakly interconnected._
