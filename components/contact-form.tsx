@@ -124,7 +124,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
               id="service"
               aria-invalid={!!errors.service}
               aria-describedby="service-error"
-              className="h-12 w-full rounded-md border-2 border-line bg-white px-3 text-base text-graphite focus:border-graphite focus:outline-none aria-[invalid=true]:border-signal"
+              className="h-12 w-full rounded-xl border-2 border-line bg-white px-3 text-base text-graphite focus:border-graphite focus:outline-none aria-[invalid=true]:border-signal"
               {...register("service")}
             >
               <option value="">Bitte wählen</option>

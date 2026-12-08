@@ -5,6 +5,7 @@ import { Check, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { ServiceIcon } from "@/components/service-icon";
 import { buttonVariants } from "@/components/ui/button";
+import { BlurWords, Magnetic, Reveal, Rise } from "@/components/motion";
 import { services, site } from "@/lib/site";
 
 type Props = { params: Promise<{ service: string }> };
@@ -30,22 +31,34 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <section className="border-b border-line bg-isolator">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-[1fr_auto] md:items-end md:py-20">
+      <section className="relative overflow-hidden border-b border-line bg-isolator">
+        <div
+          aria-hidden
+          className="absolute inset-0 [background-image:linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] [background-size:44px_44px] opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]"
+        />
+        <div className="relative mx-auto grid max-w-6xl gap-8 px-5 pb-14 pt-36 md:grid-cols-[1fr_auto] md:items-end md:pb-20 md:pt-44">
           <div>
-            <p className="font-medium text-signal">{s.audience}</p>
-            <h1 className="mt-3 text-[clamp(2.75rem,7vw,4.75rem)] font-bold">{s.title}</h1>
-            <p className="mt-5 max-w-[62ch] text-lg text-cable">{s.intro}</p>
-            <a href={site.phoneHref} className={`${buttonVariants({ size: "lg" })} mt-8`}>
-              <Phone /> {site.phone}
-            </a>
+            <Rise><p className="font-medium text-signal">{s.audience}</p></Rise>
+            <h1 className="mt-3 text-[clamp(3rem,8vw,5.75rem)] font-bold">
+              <BlurWords text={s.title} delay={0.1} />
+            </h1>
+            <Rise delay={0.4}><p className="mt-5 max-w-[62ch] text-lg text-cable">{s.intro}</p></Rise>
+            <Rise delay={0.55} className="mt-8">
+              <Magnetic>
+                <a href={site.phoneHref} className={buttonVariants({ size: "lg" })}>
+                  <Phone /> {site.phone}
+                </a>
+              </Magnetic>
+            </Rise>
           </div>
-          <ServiceIcon name={s.icon} className="hidden size-40 text-signal/90 md:block" />
+          <Rise delay={0.3} blur className="hidden md:block">
+            <ServiceIcon name={s.icon} className="size-44 text-signal" />
+          </Rise>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-14 px-5 py-20 md:grid-cols-2">
-        <div>
+        <Reveal>
           <h2 className="text-4xl font-bold">Was wir prüfen</h2>
           <ul className="mt-6 space-y-4">
             {s.checks.map((c) => (
@@ -55,15 +68,15 @@ export default async function ServicePage({ params }: Props) {
               </li>
             ))}
           </ul>
-        </div>
-        <div>
+        </Reveal>
+        <Reveal delay={0.12}>
           <h2 className="text-4xl font-bold">Ihr Vorteil</h2>
           <ul className="mt-6 space-y-4">
             {s.benefits.map((b) => (
               <li key={b} className="border-l-4 border-graphite pl-4">{b}</li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </section>
 
       <section id="anfrage" className="bg-isolator py-20">

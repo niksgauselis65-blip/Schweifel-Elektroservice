@@ -11,11 +11,17 @@
   --color-isolator: #eef0f2;
   --color-line: #d6dae0;
   --color-paper: #ffffff;
+  --color-night: #0e1217;
 
   --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
 
   --animate-marquee: marquee var(--duration, 40s) linear infinite;
+
+  @keyframes settle {
+    from { transform: scale(1.08); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -38,6 +44,7 @@
     line-height: 1.05;
     letter-spacing: -0.005em;
   }
+  body { overflow-x: clip; }
   ::selection {
     @apply bg-signal text-white;
   }
@@ -55,4 +62,33 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Strompuls auf Leiterbahnen: kurzer Lichtstrich, der über pathLength=1 wandert */
+.pulse {
+  stroke-dasharray: 0.07 1;
+  stroke-dashoffset: 1.07;
+  animation-name: pulse-run;
+  animation-timing-function: cubic-bezier(.45, 0, .55, 1);
+  animation-iteration-count: infinite;
+}
+@keyframes pulse-run {
+  0% { stroke-dashoffset: 1.07; opacity: 0; }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* Filmkorn (MotionSites „Texture overlays“) */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; opacity: 0; }
 }

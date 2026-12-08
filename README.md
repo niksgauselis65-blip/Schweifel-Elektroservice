@@ -38,7 +38,9 @@ Alle Abhängigkeiten sind für kommerzielle Kundenprojekte freigegeben.
 | Tailwind CSS | Styling | MIT |
 | shadcn/ui | Muster für Button, Input, Textarea, Accordion, `cn()` – als eigener Code übernommen, kein Radix installiert | MIT |
 | Magic UI | Marquee (Geräte-Laufband), reines CSS | MIT |
-| Motion | Plakette, mobiles Menü, Akkordeon, Formular-Bestätigung | MIT |
+| Motion | Plakette, Scroll-Animationen, mobiles Menü, Akkordeon, Formular | MIT |
+| Lenis | Smooth Scrolling | MIT |
+| MotionSites Web Builder (eigenes Repo „Motionsites“) | Rezepte für Blur-Rise-Headline, Stacking Cards, Scroll-Marquee, Wort-Reveal, Magnetic Hover, Spotlight, Filmkorn, Floating Pill Nav – als eigener Code nachgebaut | MIT (Code/Rezepte) |
 | Lucide | Icons | ISC |
 | React Hook Form, @hookform/resolvers | Formular | MIT |
 | Zod | Validierung | MIT |
@@ -47,6 +49,28 @@ Alle Abhängigkeiten sind für kommerzielle Kundenprojekte freigegeben.
 | Barlow, Barlow Condensed (via Fontsource) | Schriften, lokal ausgeliefert | SIL OFL 1.1 |
 
 **Nicht verwendet:** Aceternity UI. Deren Lizenzseite regelt nur die Pro-Komponenten (Kundenprojekte erlaubt, Weitergabe als Quellcode oder Template nicht); für die kostenlosen Komponenten gibt es keinen eindeutigen Lizenztext. Die gewünschten Effekte sind mit Magic UI und Motion abgedeckt.
+
+## Animationen (Version 2)
+
+| Effekt | Datei |
+| --- | --- |
+| Platine mit Strompulsen + Cursor-Spotlight (Hero) | `components/circuit-field.tsx` |
+| Blur-Rise, Reveal, Magnetic, 3D-Tilt, Wort-Reveal, Lenis | `components/motion.tsx` |
+| Scroll-Marquee, gestapelte Leistungskarten, Kabel-Ablauf | `components/sections.tsx` |
+| Schwebende Glas-Navigation, Kreis-Menü mobil | `components/header.tsx` |
+
+Alle Effekte schalten sich bei „Bewegung reduzieren“ (prefers-reduced-motion) ab.
+
+## Knowledge Graph (graphify)
+
+`graphify-out/` enthält einen Code-Graphen des Projekts (`graph.html` im Browser öffnen). Nach Code-Änderungen aktualisieren mit:
+
+```bash
+pip install graphifyy
+graphify update .
+```
+
+`CLAUDE.md` und `.claude/settings.json` sorgen dafür, dass Claude Code den Graphen automatisch nutzt.
 
 ## Vor dem Livegang
 
