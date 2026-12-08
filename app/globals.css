@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Design-Tokens: Markenrot aus dem bestehenden Auftritt (#C7183F),
+   kühles Graphit statt Schwarz, helles „Isolator“-Grau als Flächenfarbe. */
+@theme {
+  --color-signal: #c7183f;
+  --color-signal-dark: #a3102f;
+  --color-signal-soft: #fbe9ed;
+  --color-graphite: #1d232b;
+  --color-cable: #5b6672;
+  --color-isolator: #eef0f2;
+  --color-line: #d6dae0;
+  --color-paper: #ffffff;
+
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
+
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-graphite font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    @apply font-display text-graphite;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+  }
+  ::selection {
+    @apply bg-signal text-white;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
