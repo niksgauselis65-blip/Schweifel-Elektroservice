@@ -26,14 +26,21 @@ const barlowCondensed = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  // Auf GitHub Pages zeigt NEXT_PUBLIC_SITE_URL auf die Demo-Adresse, damit Vorschaubilder funktionieren.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || site.url),
   title: {
     default: "Schweifel Elektroservice – DGUV V3 Prüfung & E-Check in Greven",
     template: "%s | Schweifel Elektroservice Greven",
   },
   description:
     "Elektroinstallateur und Betriebsmittelprüfer aus Greven: DGUV V3 Prüfung, E-Check und Prüfung von Brandmeldeanlagen für Betriebe und Haushalte.",
-  openGraph: { type: "website", locale: "de_DE", siteName: site.name },
+  openGraph: {
+    type: "website",
+    locale: "de_DE",
+    siteName: site.name,
+    images: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/og.png`, width: 1200, height: 630, alt: "Schweifel Elektro Service – Elektroprüfung in Greven" }],
+  },
+  twitter: { card: "summary_large_image" },
   ...(isDemo && { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } }),
 };
 

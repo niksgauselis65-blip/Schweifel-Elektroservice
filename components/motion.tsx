@@ -14,18 +14,63 @@ import {
   type MotionValue,
 } from "motion/react";
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.16, 1, 0.3, 1] as const; // ease-out-expo
 
 /* ---------- Lenis Smooth Scroll ---------- */
+let lenisInstance: Lenis | null = null;
+
 export function SmoothScroll() {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ autoRaf: true, lerp: 0.11, anchors: { offset: -96 } });
-    return () => lenis.destroy();
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.11 });
+    lenisInstance = lenis;
+    // Seitenhöhe neu messen, sobald Schriften und Bilder fertig sind –
+    // sonst begrenzt Lenis Sprünge auf eine veraltete Höhe.
+    const resize = () => lenis.resize();
+    document.fonts?.ready.then(resize);
+    window.addEventListener("load", resize);
+    const t = setTimeout(resize, 1200);
+    // Sprungmarken auf derselben Seite (#…) selbst übernehmen.
+    // Lenis' eingebaute Anker-Logik kollidierte mit Next.js und landete teils falsch.
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+      const a = (e.target as HTMLElement).closest?.('a[href^="#"]');
+      const id = a?.getAttribute("href")?.slice(1);
+      if (!id || !document.getElementById(id)) return;
+      e.preventDefault();
+      scrollToId(id);
+    };
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("click", onClick);
+      clearTimeout(t);
+      window.removeEventListener("load", resize);
+      lenis.destroy();
+      lenisInstance = null;
+    };
   }, []);
+
+  // Nach jedem Seitenwechsel: Höhe neu messen
+  useEffect(() => {
+    const id = requestAnimationFrame(() => lenisInstance?.resize());
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
+
   return null;
+}
+
+/** Sanft zu einem Element scrollen – berücksichtigt die schwebende Navigation. */
+export function scrollToId(id: string, offset = 104) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - offset;
+  if (lenisInstance) lenisInstance.scrollTo(y);
+  else window.scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 /* ---------- Wort-für-Wort Blur-Rise (Hero-Headline) ---------- */

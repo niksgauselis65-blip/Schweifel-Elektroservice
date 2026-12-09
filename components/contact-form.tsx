@@ -4,24 +4,26 @@ import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { AnimatePresence, motion } from "motion/react";
 import { CircleCheck, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/input";
 import { services, site } from "@/lib/site";
 
+// zod/mini: gleiche Validierung, aber nur ein Bruchteil der Bundle-Größe.
+const text = (min: number, error: string) => z.string().check(z.trim(), z.minLength(min, { error }));
+
 const schema = z.object({
-  name: z.string().trim().min(2, "Bitte geben Sie Ihren Namen an."),
-  company: z.string().trim().optional(),
-  email: z.email("Bitte geben Sie eine gültige E-Mail-Adresse an."),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^[+\d][\d\s/()-]{5,}$/, "Bitte geben Sie eine gültige Telefonnummer an.")
-    .or(z.literal("")),
-  service: z.string().min(1, "Bitte wählen Sie eine Leistung."),
-  message: z.string().trim().min(10, "Bitte beschreiben Sie kurz, was geprüft werden soll."),
+  name: text(2, "Bitte geben Sie Ihren Namen an."),
+  company: z.optional(z.string().check(z.trim())),
+  email: z.email({ error: "Bitte geben Sie eine gültige E-Mail-Adresse an." }),
+  phone: z.union(
+    [z.literal(""), z.string().check(z.trim(), z.regex(/^[+\d][\d\s/()-]{5,}$/))],
+    { error: "Bitte geben Sie eine gültige Telefonnummer an." }
+  ),
+  service: z.string().check(z.minLength(1, { error: "Bitte wählen Sie eine Leistung." })),
+  message: text(10, "Bitte beschreiben Sie kurz, was geprüft werden soll."),
   privacy: z.literal(true, { error: "Bitte stimmen Sie der Datenverarbeitung zu." }),
 });
 

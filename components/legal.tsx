@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { scrollToId } from "@/components/motion";
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
@@ -35,12 +36,16 @@ export function LegalDocument({ sections, updated }: { sections: LegalSection[];
                 {on && <motion.span layoutId="toc-bar" className="absolute -left-[2px] top-0 h-full w-[2px] bg-signal" />}
                 <a
                   href={`#${s.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToId(s.id);
+                  }}
                   className={cn(
                     "flex gap-3 py-1.5 pl-4 text-[0.95rem] text-cable transition-colors hover:text-graphite",
                     on && "font-semibold text-graphite"
                   )}
                 >
-                  <span className="w-5 shrink-0 tabular-nums text-cable/70">{i + 1}.</span>
+                  <span className="w-5 shrink-0 tabular-nums text-cable">{i + 1}.</span>
                   {s.title}
                 </a>
               </li>

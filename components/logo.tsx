@@ -30,16 +30,17 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ inverse = false, className }: { inverse?: boolean; className?: string }) {
   return (
-    <Link href="/" className={cn("flex items-center gap-2.5", className)} aria-label="Schweifel Elektro Service – Startseite">
+    <Link href="/" className={cn("flex shrink-0 items-center gap-2.5 whitespace-nowrap", className)}>
       <LogoMark className="size-11 shrink-0" />
       <span className="flex flex-col leading-none">
         <span className={cn("font-sans text-[1.15rem] font-semibold tracking-[0.02em]", inverse ? "text-white" : "text-[#464652]")}>
           SCHWEIFEL
-        </span>
-        <span className={cn("mt-1 text-[0.62rem] font-medium tracking-[0.32em]", inverse ? "text-white/65" : "text-[#74717c]")}>
+        </span>{" "}
+        <span className={cn("mt-1 text-[0.6rem] font-medium tracking-[0.22em] sm:tracking-[0.32em]", inverse ? "text-white/65" : "text-[#74717c]")}>
           ELEKTRO SERVICE
         </span>
       </span>
+      <span className="sr-only"> – zur Startseite</span>
     </Link>
   );
 }

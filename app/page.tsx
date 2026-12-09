@@ -26,7 +26,7 @@ export default function Home() {
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-75 motion-reduce:animate-none" />
                   <span className="relative inline-flex size-2 rounded-full bg-signal" />
                 </span>
-                Prüfbetrieb in Greven, erreichbar {site.hoursShort}
+                <span>Prüfbetrieb in Greven, erreichbar <span className="whitespace-nowrap">{site.hoursShort}</span></span>
               </p>
             </Rise>
 

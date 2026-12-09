@@ -46,7 +46,7 @@ export function ScrollMarquee({ rows }: { rows: string[][] }) {
 const cardTheme = [
   { card: "bg-white text-graphite border-2 border-graphite/10", muted: "text-cable", icon: "text-signal", link: "text-signal", check: "text-signal" },
   { card: "bg-[var(--color-night)] text-white border-2 border-white/10", muted: "text-white/65", icon: "text-signal", link: "text-white", check: "text-signal" },
-  { card: "bg-signal text-white border-2 border-white/20", muted: "text-white/80", icon: "text-white", link: "text-white", check: "text-white" },
+  { card: "bg-signal text-white border-2 border-white/20", muted: "text-white", icon: "text-white", link: "text-white", check: "text-white" },
 ];
 
 function StackCard({ s, i, n, progress }: { s: Service; i: number; n: number; progress: MotionValue<number> }) {
@@ -54,11 +54,11 @@ function StackCard({ s, i, n, progress }: { s: Service; i: number; n: number; pr
   const scale = useTransform(progress, [i / n, 1], [1, 1 - (n - 1 - i) * 0.04]);
   const t = cardTheme[i % cardTheme.length];
   return (
-    <div className="sticky top-0 flex h-[88svh] items-start justify-center pt-24 md:pt-28">
+    <div className="sticky top-0 flex min-h-[88svh] items-start justify-center pt-24 md:pt-28">
       <motion.article
         style={{ scale: reduce ? 1 : scale, top: i * 26 }}
         className={cn(
-          "relative flex h-[min(72svh,640px)] w-full origin-top flex-col justify-between overflow-hidden rounded-[2rem] p-6 shadow-[0_30px_60px_-30px_rgba(14,18,23,0.45)] sm:rounded-[2.75rem] sm:p-10 lg:p-14",
+          "relative flex min-h-[min(72svh,640px)] w-full origin-top flex-col justify-between overflow-hidden rounded-[2rem] p-6 shadow-[0_30px_60px_-30px_rgba(14,18,23,0.45)] sm:rounded-[2.75rem] sm:p-10 lg:p-14",
           t.card
         )}
       >
@@ -72,7 +72,7 @@ function StackCard({ s, i, n, progress }: { s: Service; i: number; n: number; pr
           <p className={cn("mt-4 max-w-[46ch] text-base sm:text-lg", t.muted)}>{s.short}</p>
         </div>
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <ul className="grid gap-2 text-sm sm:text-base">
+          <ul className="hidden gap-2 text-sm min-[400px]:grid sm:text-base [@media(max-height:620px)]:hidden">
             {s.checks.slice(0, 3).map((c) => (
               <li key={c} className="flex gap-2.5">
                 <Check aria-hidden strokeWidth={2.5} className={cn("mt-0.5 size-5 shrink-0", t.check)} />

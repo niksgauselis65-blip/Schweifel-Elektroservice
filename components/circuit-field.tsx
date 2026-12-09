@@ -57,6 +57,7 @@ function buildTraces(): Trace[] {
 }
 
 const TRACES = buildTraces();
+const PULSES = TRACES.filter((t) => t.pulse);
 
 function Traces({ stroke, width, pads }: { stroke: string; width: number; pads?: boolean }) {
   return (
@@ -79,6 +80,16 @@ function Traces({ stroke, width, pads }: { stroke: string; width: number; pads?:
 
 export function CircuitField() {
   const spot = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+
+  // Animation anhalten, wenn der Hero nicht sichtbar ist (spart CPU und Akku).
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => el.toggleAttribute("data-paused", !e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = spot.current;
@@ -106,31 +117,20 @@ export function CircuitField() {
   }, []);
 
   return (
-    <div className="absolute inset-0 overflow-hidden" aria-hidden>
+    <div ref={root} className="circuit absolute inset-0 overflow-hidden" aria-hidden>
       {/* Grundebene: feine Bahnen */}
       <div className="absolute inset-0 animate-[settle_2.2s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:animate-none">
         <Traces stroke="rgba(255,255,255,0.09)" width={1.4} pads />
 
-        {/* Strompulse */}
+        {/* Strompulse: breiter, transparenter Strich als Glow + heller Kern.
+            Bewusst ohne SVG-Blur-Filter – der würde jedes Bild neu weichzeichnen und den Akku leeren. */}
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-          <defs>
-            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3" result="b" />
-              <feMerge>
-                <feMergeNode in="b" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          <g fill="none" stroke="var(--color-signal)" strokeWidth={2.2} strokeLinecap="round" filter="url(#glow)">
-            {TRACES.filter((t) => t.pulse).map((t, i) => (
-              <path
-                key={i}
-                d={t.d}
-                pathLength={1}
-                className="pulse"
-                style={{ animationDuration: `${t.dur}s`, animationDelay: `${t.delay}s` }}
-              />
+          <g fill="none" stroke="var(--color-signal)" strokeLinecap="round">
+            {PULSES.map((t, i) => (
+              <g key={i} className="pulse-g">
+                <path d={t.d} pathLength={1} strokeWidth={8} strokeOpacity={0.22} className="pulse" style={{ animationDuration: `${t.dur}s`, animationDelay: `${t.delay}s` }} />
+                <path d={t.d} pathLength={1} strokeWidth={2.2} className="pulse" style={{ animationDuration: `${t.dur}s`, animationDelay: `${t.delay}s` }} />
+              </g>
             ))}
           </g>
         </svg>
